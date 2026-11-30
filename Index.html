@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#122419">
+<title>The Core · Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#122419;--gold:#d4af37;--cream:#f6f0dc;--mute:#b3b19c;--line:rgba(212,175,55,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);background-image:radial-gradient(circle at 50% 0,rgba(212,175,55,.13),transparent 55%);background-repeat:no-repeat;color:var(--cream);font-family:'Montserrat','Segoe UI',sans-serif;line-height:1.5;min-height:100vh;padding:0 1rem 2rem;-webkit-tap-highlight-color:transparent}
+.sheet{max-width:68rem;margin:1rem auto;border:1px solid var(--line);padding:2rem 1.25rem 2.5rem;position:relative}
+.sheet::before{content:"";position:absolute;inset:5px;border:1px solid rgba(212,175,55,.18);pointer-events:none}
+header{text-align:center;margin-bottom:2rem;padding-top:2.2rem}
+h1{font-family:'Playfair Display','Liberation Serif',serif;font-weight:700;font-size:2.4rem;letter-spacing:.2em;color:var(--gold);line-height:1.1;padding-left:.2em;cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+h2{font-family:'Playfair Display','Liberation Serif',serif;font-style:italic;font-weight:400;font-size:1.15rem;color:#d9d3bf;margin-top:.5rem;cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation;display:inline-block}
+.tag{font-size:.72rem;letter-spacing:.12em;color:var(--mute);margin-top:.75rem}
+.tag span{display:inline-block;white-space:nowrap}
+.rule{width:5rem;height:1px;background:var(--gold);margin:1.25rem auto 0;opacity:.7}
+.badge{display:none;margin:1.1rem auto 0;max-width:100%;background:var(--gold);color:var(--bg);border-radius:999px;padding:.45rem 1.1rem;font-size:.72rem;font-weight:700;letter-spacing:.06em}
+.badge.on{display:inline-block}
+.cols{columns:1;column-gap:3.5rem}
+@media(min-width:760px){.cols{columns:2}.sheet{padding:2.5rem 2.5rem 3rem}h1{font-size:3rem}}
+section{break-inside:avoid;margin-bottom:2.25rem}
+h3{font-family:'Playfair Display','Liberation Serif',serif;font-size:1.35rem;font-weight:700;color:var(--gold);line-height:1.25}
+.sub{font-size:.72rem;color:var(--mute);letter-spacing:.04em;margin:.2rem 0 1rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.it{margin-bottom:.95rem}
+.row{display:flex;align-items:baseline;gap:.5rem}
+.n{font-weight:600;font-size:1rem;color:var(--cream)}
+.dots{flex:1;min-width:.5rem;border-bottom:1px dotted rgba(212,175,55,.5);transform:translateY(-.25rem)}
+.pr{font-weight:700;font-size:1.02rem;color:var(--gold);white-space:nowrap;text-align:right}
+.pr s{color:rgba(246,240,220,.45);font-weight:500;font-size:.85em;margin-right:.45rem}
+.d{font-size:.78rem;color:var(--mute);line-height:1.5;margin-top:.15rem;padding-right:2.5rem}
+.hh,.hs{display:grid;grid-template-columns:1fr 4.2rem 4.6rem;gap:.25rem;align-items:baseline}
+.hh{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:right;margin-bottom:.4rem}
+.hs{padding:.6rem 0;border-bottom:1px solid rgba(212,175,55,.18)}
+.hs b{display:block;font-weight:600;font-size:1rem;color:var(--cream)}
+.hs i{display:block;font-style:normal;font-size:.78rem;color:var(--mute)}
+.hs .hp{text-align:right;font-weight:700;color:var(--gold);font-size:1.02rem}
+.hs .hp s{display:block;color:rgba(246,240,220,.45);font-weight:500;font-size:.75em}
+.foot{text-align:center;color:var(--mute);font-size:.72rem;line-height:1.7;margin-top:2rem;letter-spacing:.03em}
+/* Nút ngôn ngữ: góc trên bên phải */
+.lang{position:fixed;top:max(.7rem,env(safe-area-inset-top));right:max(.7rem,env(safe-area-inset-right));z-index:50;height:2.75rem;min-width:5rem;padding:0 1rem;border-radius:999px;border:1px solid rgba(212,175,55,.6);background:rgba(10,18,13,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);font:600 .85rem 'Montserrat',sans-serif;letter-spacing:.06em;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.lang b{opacity:.45;font-weight:600}.lang b.on{opacity:1;color:var(--cream)}
+button:focus-visible,h1:focus-visible,h2:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.lang{display:none}body{padding:0}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <h1 id="t-title">THE CORE</h1>
+    <h2 id="t-sub">Speakeasy Bar</h2>
+    <div class="tag"><span>Analog Sound</span> &nbsp;•&nbsp; <span>Crafted Spirits</span> &nbsp;•&nbsp; <span>Unhurried Vibes</span></div>
+    <div id="badge" class="badge" role="status"></div>
+    <div class="rule"></div>
+  </header>
+  <main id="menu" class="cols"></main>
+  <p class="foot" id="foot"></p>
+</div>
+
+<button class="lang" id="lang" type="button" aria-label="Language / Ngôn ngữ"><b data-l="vi">VI</b> / <b data-l="en">EN</b></button>
+
+<script>
+/* ===== Dữ liệu menu (nghìn đồng) — [tên VI, giá, mô tả VI, tên EN?, mô tả EN?] ===== */
+const MENU=[
+ {id:'sf',t:'Spirit-Forward Cocktails',s:['Đậm đà • Đậm chất • Hương vị nồng nàn','Rich • Bold • Full-bodied'],items:[
+  ['God Father',140,'Scotch Whisky, Amaretto'],
+  ['Negroni',160,'Gin, Campari, Sweet Vermouth'],
+  ['Boulevardier',160,'Bourbon, Campari, Sweet Vermouth'],
+  ['Troya',180,'Scotch Whisky, Cointreau, Amaretto, Pink Grapefruit Liqueur, Lime Juice']]},
+ {id:'cr',t:'Citrus & Refreshing Cocktails',s:['Chua dịu • Tươi mát • Dễ uống','Tart • Fresh • Easy drinking'],items:[
+  ['Salty Dog',140,'Vodka, Pink Grapefruit Liqueur, Salt Rim'],
+  ['Whisky Sour',140,'Bourbon, Lime Juice, Sugar, Egg White, Angostura Bitters'],
+  ['Margarita',140,'Tequila, Cointreau, Sugar, Lime Juice'],
+  ['Side Car',140,'Brandy, Cointreau, Lemon Juice'],
+  ['White Lady',160,'Light Rum, Cointreau, Lemon Juice, Egg White'],
+  ["Devil's Age",160,'Gin, Cointreau, Campari, Lemon Juice'],
+  ['Leap Year',160,'Gin, Cointreau, Sweet Vermouth, Lemon Juice'],
+  ['Long Island',180,'Vodka, Tequila, White Rum, Gin, Cointreau, Lemon Juice, Sugar, Coca-Cola']]},
+ {id:'cm',t:'Classic Mixers',s:['Pha chế đơn giản • Dễ thưởng thức','Simple serves • Easy to enjoy'],items:[
+  ['Gin Tonic',100,'Gin, Tonic Water, Fresh Lime'],
+  ['Whiskey Coke',100,'Whisky, Coca-Cola'],
+  ['Rum Coke',100,'White Rum, Coca-Cola, Fresh Lime Wedge'],
+  ['Vodka Soda / Tonic',100,'Vodka, Soda / Tonic Water, Lime'],
+  ['Jägerbomb',100,'Herbal Liqueur Shot, Red Bull Energy'],
+  ['Tequila Sunrise',100,'Tequila, Orange Juice, Grenadine']]},
+ {id:'mk',t:'Mocktails',s:['Không cồn • Tươi mát • Dễ uống','Alcohol-free • Fresh • Easy drinking'],items:[
+  ['Lemon Lime Bitter',80,'Lemon, Lime, Angostura Bitters, Sprite'],
+  ['Mojitos (Lime/Guava/Lychee)',80,'Fresh Mint, Sugar, Club Soda, choice of Lime / Guava / Lychee']]},
+ {id:'hs',t:'House Spirits',s:['Rượu nguyên chất • Serve kèm đá / Ly shot','Neat spirits • Served on ice / as a shot'],spirits:[
+  ["Ballantine's Finest",'Scotch',100,950],
+  ['Jim Beam','Bourbon',90,800],
+  ["Jack Daniel's No.7",'Tennessee Whiskey',130,1200],
+  ['St Remy Brandy','Brandy',110,1200],
+  ['Bacardi Superior','White Rum',90,1100],
+  ['Bacardi Gold','Rum',90,850],
+  ["Gordon's Dry Gin",'Gin',null,750],
+  ['Bombay Sapphire','Gin',90,1100],
+  ['Jose Cuervo Especial','Tequila',90,1100],
+  ['Absolut Vodka','Vodka',80,950],
+  ['Jägermeister','Herbal liqueur',90,1000]]},
+ {id:'bv',t:'Beverages',s:['Nước giải khát • Nước ép tươi • Bia ướp lạnh','Soft drinks • Fresh juices • Cold beer'],items:[
+  ['Fresh Orange Juice',50,['Nước ép cam tươi vắt nguyên chất','Freshly squeezed orange juice']],
+  ['Fresh Pineapple Juice',50,['Nước ép dứa tươi nhiệt đới','Fresh tropical pineapple juice']],
+  ['Fresh Limeade',50,['Nước chanh tươi pha truyền thống','Traditional fresh limeade']],
+  ['Coca-Cola',40,''],['Sprite',40,''],['Red Bull',40,''],['Soda / Tonic',40,''],
+  [['Tiger Crystal (Bạc)','Tiger Crystal (Silver)'],50,['Bia Tiger Bạc ướp lạnh ly đá','Tiger Crystal beer, served chilled over ice']],
+  ['Corona Extra',80,['Bia Corona chai lạnh kèm lát chanh tươi','Ice-cold Corona with a fresh lime slice']]]},
+ {id:'ff',t:'Finger Foods',s:['Món nhắm nhẹ','Light bites'],items:[
+  ['Special Snack',20,['Snack đặc biệt chọn lọc theo ngày','Special snack, picked fresh daily']]]}
+];
+
+const T={
+ vi:{ly:'Ly',chai:'Chai',foot:'Giá tính theo nghìn đồng · Prices in thousand VND (x1.000đ)<br>Giá chưa bao gồm VAT 10%',
+     b20:'ƯU ĐÃI BẠN BÈ ĐỊA PHƯƠNG • GIẢM 20%',b30:'ƯU ĐÃI KHÁCH VIP • GIẢM 30%',smaller:'Thu nhỏ chữ',larger:'Phóng to chữ'},
+ en:{ly:'Glass',chai:'Bottle',foot:'Prices in thousand VND (x1.000đ) · Giá tính theo nghìn đồng<br>Prices exclude 10% VAT',
+     b20:'LOCAL FRIENDS OFFER • 20% OFF',b30:'VIP GUEST OFFER • 30% OFF',smaller:'Smaller text',larger:'Larger text'}
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='vi',pct=0; // pct: 0 = giá gốc · 20 = bạn bè địa phương · 30 = VIP
+try{if(localStorage.getItem('core_lang')==='en')lang='en'}catch(_){}
+
+const L=v=>Array.isArray(v)?(lang==='en'?v[1]:v[0]):v;
+function fmt(n){ // 1200 -> "1.200", 98 -> "98", 87.5 -> "87,5"
+ const r=Math.round(n*100)/100,[i,f]=String(r).split('.');
+ return i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(f?','+f:'');
+}
+const price=v=>{
+ if(!pct)return `<span>${fmt(v)}</span>`;
+ return `<span><s>${fmt(v)}</s>${fmt(v*(100-pct)/100)}</span>`;
+};
+
+function render(){
+ document.documentElement.lang=lang;
+ const tx=T[lang];
+ $('menu').innerHTML=MENU.map(c=>{
+  let body='';
+  if(c.spirits){
+   body=`<div class="hh"><span></span><span>${tx.ly}</span><span>${tx.chai}</span></div>`+c.spirits.map(([n,d,ly,ch])=>
+    `<div class="hs"><span><b>${esc(n)}</b><i>${esc(d)}</i></span><span class="hp">${ly?price(ly):'—'}</span><span class="hp">${price(ch)}</span></div>`).join('');
+  }else{
+   body=c.items.map(([n,p,d])=>{const ds=L(d);
+    return `<div class="it"><div class="row"><span class="n">${esc(L(n))}</span><span class="dots"></span><span class="pr">${price(p)}</span></div>${ds?`<div class="d">${esc(ds)}</div>`:''}</div>`}).join('');
+  }
+  return `<section><h3>${esc(c.t)}</h3><p class="sub">${esc(L(c.s))}</p>${body}</section>`;
+ }).join('');
+ $('foot').innerHTML=tx.foot;
+ const b=$('badge');b.classList.toggle('on',pct>0);b.textContent=pct===20?tx.b20:pct===30?tx.b30:'';
+ document.querySelectorAll('[data-l]').forEach(e=>e.classList.toggle('on',e.dataset.l===lang));
+}
+
+/* ===== Chuyển ngôn ngữ ===== */
+$('lang').onclick=()=>{lang=lang==='vi'?'en':'vi';try{localStorage.setItem('core_lang',lang)}catch(_){}render()};
+
+/* ===== Menu ẩn: chạm nhanh 5 lần trong 5 giây =====
+   • Chạm vào chữ "THE CORE"        → bật / tắt bản giảm 20% (bạn bè địa phương)
+   • Chạm vào chữ "Speakeasy Bar"   → bật / tắt bản giảm 30% (khách VIP)
+   Không lưu lại: tải lại trang là về giá gốc. */
+function secret(el,target){
+ let taps=[];
+ const hit=()=>{
+  const n=Date.now();taps=taps.filter(t=>n-t<5000);taps.push(n);
+  if(taps.length>=5){taps=[];pct=pct===target?0:target;render();try{navigator.vibrate&&navigator.vibrate(pct?[40,40,40]:40)}catch(_){}}
+ };
+ el.addEventListener('click',hit);
+}
+secret($('t-title'),20);secret($('t-sub'),30);
+
+render();
+</script>
+</body>
+</html>
